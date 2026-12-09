@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-121922-EE41-TamuraPalaciosPetojevicTransmissionTails",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T$ be a finite simple undirected tree on $n$ vertices, and let $P_n$ be the path on $n$ vertices. The transmission of a vertex $v$ is $\\operatorname{Tr}_T(v)=\\sum_{x\\in V(T)}d_T(v,x)$, where $d_T$ is graph distance. Write the transmissions in nondecreasing order as $t_1\\le\\cdots\\le t_n$, and set\n$$\nD_k(T)=\\sum_{i=n-k+1}^n t_i-\\sum_{i=1}^k t_i.\n$$\nThe conjecture asserts that $D_k(T)\\le D_k(P_n)$ for every integer $1\\le k\\le\\lfloor n/2\\rfloor$, where $D_k(P_n)$ is defined using the transmissions of the path.",
+          "title": "Tamura–Palacios–Petojević Conjecture 7.2 on transmission tails in trees",
+          "value": "The inequalities bound each sorted-tail difference sharply. Theorem 6.2 expresses the hitting-time asymmetry index as a positive combination of these differences. Together with the equality case for k = 2, the inequalities imply that the path uniquely maximizes that index."
+        },
+        "zh": {
+          "statement": "设 $T$ 为一棵有 $n$ 个顶点的有限简单无向树，$P_n$ 为有 $n$ 个顶点的路径图。顶点 $v$ 的传输值为 $\\operatorname{Tr}_T(v)=\\sum_{x\\in V(T)}d_T(v,x)$，其中 $d_T$ 是图距离。将各顶点的传输值按非降序排列为 $t_1\\le\\cdots\\le t_n$，定义\n$$\nD_k(T)=\\sum_{i=n-k+1}^n t_i-\\sum_{i=1}^k t_i.\n$$\n猜想断言，对每个满足 $1\\le k\\le\\lfloor n/2\\rfloor$ 的整数 $k$，都有 $D_k(T)\\le D_k(P_n)$。其中 $D_k(P_n)$ 由路径图的顶点传输值按同样方式定义。",
+          "title": "Tamura–Palacios–Petojević 猜想 7.2：树的顶点传输值两端部分和差",
+          "value": "这些不等式给出各个排序两端部分和之差的最优上界。定理 6.2 将击中时间不对称指数表示为这些差值的正系数线性组合，结合 k = 2 的等号情形，可推出路径图是该指数的唯一最大化者。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shunya Tamura",
+          "José Luis Palacios",
+          "Aleksandar Petojević"
+        ],
+        "locator": "arXiv:2612.03860v1. §7, Conjecture 7.2, p. 24. Vertex transmission is defined in §1, p. 2, and the two tail sums are defined in §6, p. 16. 第 24 页第 7 节猜想 7.2。顶点传输值定义见第 2 页第 1 节，两端部分和定义见第 16 页第 6 节。",
+        "path": "README.md",
+        "prior_credit": "Tamura, Palacios and Petojević proposed the full comparison. Their Lemma 7.1 and the following paragraph establish k = 1 and k = 2 in every admissible order. Table 1 records the exhaustive check for orders 2 through 15. TrureTuring credits tamura_path_maximum with the full comparison and transmissionSpread_eq_sortedTails with identifying the maximal difference over vertex selections with the paper’s sorted tails.",
+        "revision": "d996365d77d4997a91e981bd403dfbd5e079227b",
+        "sha256": "8aff73debde4de54b1aaf2684c0911555e20ebf3e2b9630b122f8bb4224e37e1"
+      },
+      "state": "preparing",
+      "target_digest": "071dfe5b240c8cfda4b8305e1bd20e93fe494bd7f84169db07a1f2ccc0bd68fb"
+    }
+  }
 }

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Orders zero and one have no admissible index. Orders two and three each admit index one and have only the path up to isomorphism.",
+      "clause": "finite-tree-and-path",
+      "conclusion": "Both operands use the same graph order and the same index, with the arbitrary tree on the left and the path on the right.",
+      "definitions": "In Mathlib a simple graph is loopless and undirected. A tree is connected and acyclic. The path has the cardinality of the vertex type.",
+      "dependencies": "Mathlib supplies the finite enumeration, tree predicate, and path graph on a finite vertex type.",
+      "hypotheses": "The tree predicate supplies connectedness and acyclicity. The inclusive index bounds imply that the order is at least two.",
+      "nonvacuity": "The path on two vertices with index one witnesses a graph and index meeting every premise.",
+      "quantifiers": "The proposition quantifies over a finite vertex type, a simple graph on it, and an index. It applies to every tree represented on such a type.",
+      "scope_and_credit": "Section Two of the paper fixes the graph domain. Conjecture Seven point Two on page twenty-four quantifies over trees of that domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distance from the starting vertex to itself contributes zero, so the sum includes that vertex as in the paper.",
+      "clause": "vertex-transmission",
+      "conclusion": "The finite sum computes exactly the vertex transmission to be used in both ordered lists.",
+      "definitions": "The summands are graph distances represented as integers. The rational embedding used later preserves sums, differences and order.",
+      "dependencies": "The definition uses Mathlib graph distance and a finite sum indexed by the vertex type.",
+      "hypotheses": "The tree hypothesis and the order of the comparison path ensure the graphs are connected and every distance is finite.",
+      "nonvacuity": "Each of the two vertices of the order-two path has transmission one, and both vertex values enter the definition.",
+      "quantifiers": "For each vertex of each graph being compared, the distance sum ranges over all vertices of that graph.",
+      "scope_and_credit": "Tamura, Palacios and Petojević define vertex transmission in Section One on page two of the cited version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the upper endpoint the two tails cover all vertices for even order and leave one middle vertex for odd order. Ties at distinct vertices retain their multiplicities.",
+      "clause": "sorted-tail-difference",
+      "conclusion": "The maximum equals the sum from position one past the order minus the index through the last position, minus the sum from the first position through the index.",
+      "definitions": "The largest values maximize the first sum and the smallest values minimize the second. Selecting these two tails attains their difference in the finite maximum.",
+      "dependencies": "The code uses vertex subsets of the required size, a finite Cartesian product, and a finite maximum. Deduplication of equal candidate differences preserves the maximum.",
+      "hypotheses": "The admissible index is at most half the order, so both tails exist and sets of the required size are available.",
+      "nonvacuity": "An identical pair of selections attains zero, so adding zero to the candidates preserves the maximum in the admissible domain.",
+      "quantifiers": "For each graph and allowed index, both choices independently range over all subsets of vertices whose size equals the index.",
+      "scope_and_credit": "Section Six on page sixteen defines the tails. Trureturing supplies the finite-selection formulation and certifies its agreement with sorted tails.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint is one, and the upper endpoint is included for even and odd orders alike.",
+      "clause": "admissible-index",
+      "conclusion": "The implication covers every allowed index at arbitrary finite tree order, with the same index on both sides.",
+      "definitions": "The vertex count divided by two in natural-number arithmetic equals the floor of half the order.",
+      "dependencies": "The index condition uses the ordinary order and division on natural numbers and does not require an auxiliary upper bound on the order.",
+      "hypotheses": "The bounds are inclusive and imply an order of at least two and an index strictly smaller than the order.",
+      "nonvacuity": "The two-vertex path admits index one, and the path of order six admits index three as well.",
+      "quantifiers": "For each tree every index in the interval is quantified. Its positive lower bound permits the use of natural numbers for the index.",
+      "scope_and_credit": "Page twenty-four states the full range. Page twenty-five locates the part left open by the authors at the third index and above.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The path attains equality at every allowed index. The equality characterization at the second index is a separate result of the paper.",
+      "clause": "comparison-direction",
+      "conclusion": "The arbitrary tree has tail difference at most that of the same-order path. The weak inequality allows equality.",
+      "definitions": "The two operands apply the identical tail difference function to their respective graphs.",
+      "dependencies": "The target compares rational images of integer distance sums and only imports Mathlib. The separate solution cites the fixed upstream comparison.",
+      "hypotheses": "The premises are the tree predicate and the complete inclusive interval of indices stated by the authors.",
+      "nonvacuity": "At order two both tail differences are zero. The domain also includes trees with unequal transmission values.",
+      "quantifiers": "For every finite simple tree and every allowed index, the same-order path is determined by the vertex count.",
+      "scope_and_credit": "The comparison is the original Conjecture Seven point Two of Tamura, Palacios and Petojević. The full Lean proof is credited to Trureturing.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6d4ca7d45dceefbb3829d9c4a2f53a24b3c2d0a01e633efaf062561771f27dcc",
+  "repository": "lean4human/L4H-20261209-121922-EE41-TamuraPalaciosPetojevicTransmissionTails",
+  "reviewer_operation": "site-review-axuWbMOJlu-yzPpVwij__UdBcJodObjlTgND3zW6ugs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper specifies finite connected simple graphs of order at least two. Its transmission definition and sorted tails correspond to the frozen distance sum and finite maximum. The frozen target reproduces the complete conjecture on page twenty-four with the same path order, inclusive index interval and direction. The paper proves the first two admissible cases and identifies the remaining range in its conclusion. The separate Trureturing declarations carry credit for the full Lean resolution.",
+  "source_digest": "8aff73debde4de54b1aaf2684c0911555e20ebf3e2b9630b122f8bb4224e37e1",
+  "target_id": "proposition"
+}

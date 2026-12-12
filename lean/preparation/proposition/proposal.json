@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T$ be a finite simple undirected tree on $n$ vertices, and let $P_n$ be the path on $n$ vertices.",
+      "id": "finite-tree-and-path",
+      "lean_fragment": "  ∀ (V : Type u) [Fintype V] (T : SimpleGraph V) (k : ℕ),\n    T.IsTree → 1 ≤ k → k ≤ Fintype.card V / 2 →\n      TamuraPalaciosPetojevic72.tailDifference T k ≤\n        TamuraPalaciosPetojevic72.tailDifference (SimpleGraph.pathGraph (Fintype.card V)) k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The transmission of a vertex $v$ is $\\operatorname{Tr}_T(v)=\\sum_{x\\in V(T)}d_T(v,x)$, where $d_T$ is graph distance.",
+      "id": "vertex-transmission",
+      "lean_fragment": "noncomputable def TamuraPalaciosPetojevic72.transmission {V : Type u} [Fintype V]\n    (G : SimpleGraph V) (v : V) : ℤ :=\n  ∑ w : V, (G.dist v w : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write the transmissions in nondecreasing order as $t_1\\le\\cdots\\le t_n$, and set\n$$\nD_k(T)=\\sum_{i=n-k+1}^n t_i-\\sum_{i=1}^k t_i.\n$$",
+      "id": "sorted-tail-difference",
+      "lean_fragment": "private def TamuraPalaciosPetojevic72.selectionDifference {V : Type u}\n    (f : V → ℚ) (high low : Finset V) : ℚ :=\n  (∑ v ∈ high, f v) - ∑ v ∈ low, f v\n\nprivate noncomputable def TamuraPalaciosPetojevic72.selectionDifferences\n    {V : Type u} [Fintype V] (f : V → ℚ) (k : ℕ) : Finset ℚ :=\n  open Classical in\n  let choices := (univ : Finset V).powersetCard k\n  insert 0 ((choices ×ˢ choices).image (fun p =>\n    TamuraPalaciosPetojevic72.selectionDifference f p.1 p.2))\n\n/-- For admissible `k`, the maximum is the sum of the largest `k` transmissions\nminus the sum of the smallest `k`. The selections are of vertices, so equal\ntransmissions at distinct vertices contribute separately. -/\nnoncomputable def TamuraPalaciosPetojevic72.tailDifference {V : Type u} [Fintype V]\n    (G : SimpleGraph V) (k : ℕ) : ℚ :=\n  (TamuraPalaciosPetojevic72.selectionDifferences\n    (fun v => (TamuraPalaciosPetojevic72.transmission G v : ℚ)) k).max' (by\n      classical\n      simp [TamuraPalaciosPetojevic72.selectionDifferences])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $1\\le k\\le\\lfloor n/2\\rfloor$",
+      "id": "admissible-index",
+      "lean_fragment": "  ∀ (V : Type u) [Fintype V] (T : SimpleGraph V) (k : ℕ),\n    T.IsTree → 1 ≤ k → k ≤ Fintype.card V / 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that $D_k(T)\\le D_k(P_n)$ for every integer $1\\le k\\le\\lfloor n/2\\rfloor$, where $D_k(P_n)$ is defined using the transmissions of the path.",
+      "id": "comparison-direction",
+      "lean_fragment": "  ∀ (V : Type u) [Fintype V] (T : SimpleGraph V) (k : ℕ),\n    T.IsTree → 1 ≤ k → k ≤ Fintype.card V / 2 →\n      TamuraPalaciosPetojevic72.tailDifference T k ≤\n        TamuraPalaciosPetojevic72.tailDifference (SimpleGraph.pathGraph (Fintype.card V)) k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d996365d77d4997a91e981bd403dfbd5e079227b",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the full conjecture that at every admissible index the gap between the sums of the largest and smallest transmissions is at most the corresponding gap for the path of the same order. Vertex selections count ties at distinct vertices separately.",
+      "credit": "Shunya Tamura, José Luis Palacios and Aleksandar Petojević posed the full comparison, proved the first two cases at every admissible order, and checked all tree orders from two through fifteen. Trureturing supplies the full Lean comparison and the identification with the sorted tails.",
+      "motivation": "Vertex transmissions measure how far each vertex lies from the other vertices of a tree. Bounding the difference between the upper and lower transmission tails also bounds the hitting-time asymmetry index, which is a positive weighted sum of these differences.",
+      "statement": "Let $T$ be a finite simple undirected tree on $n$ vertices, and let $P_n$ be the path on $n$ vertices. The transmission of a vertex $v$ is $\\operatorname{Tr}_T(v)=\\sum_{x\\in V(T)}d_T(v,x)$, where $d_T$ is graph distance. Write the transmissions in nondecreasing order as $t_1\\le\\cdots\\le t_n$, and set\n$$\nD_k(T)=\\sum_{i=n-k+1}^n t_i-\\sum_{i=1}^k t_i.\n$$\nThe conjecture asserts that $D_k(T)\\le D_k(P_n)$ for every integer $1\\le k\\le\\lfloor n/2\\rfloor$, where $D_k(P_n)$ is defined using the transmissions of the path.",
+      "title": "Tamura–Palacios–Petojević Conjecture 7.2 on transmission tails in trees"
+    },
+    "zh": {
+      "contribution": "目标形式化完整猜想。对每个允许的下标，任意树中相应个数的最大传输值之和减去相同个数的最小传输值之和，至多等于同阶路径图的对应差值。选取对象是顶点，传输值相同的不同顶点各自计入。",
+      "credit": "Shunya Tamura、José Luis Palacios 和 Aleksandar Petojević 提出了整族不等式，证明了前两个允许下标在所有适用阶数中的情形，并穷举检验了二至十五阶的树。Trureturing 给出一般情形的 Lean 比较，以及有限顶点选择与排序两端部分和差的对应。",
+      "motivation": "顶点传输值是树中一个顶点到全体顶点的距离总和。排序后两端部分和之差的上界可以控制击中时间不对称指数，因为该指数是这些差值的正权重之和。",
+      "statement": "设 $T$ 为一棵有 $n$ 个顶点的有限简单无向树，$P_n$ 为有 $n$ 个顶点的路径图。顶点 $v$ 的传输值为 $\\operatorname{Tr}_T(v)=\\sum_{x\\in V(T)}d_T(v,x)$，其中 $d_T$ 是图距离。将各顶点的传输值按非降序排列为 $t_1\\le\\cdots\\le t_n$，定义\n$$\nD_k(T)=\\sum_{i=n-k+1}^n t_i-\\sum_{i=1}^k t_i.\n$$\n猜想断言，对每个满足 $1\\le k\\le\\lfloor n/2\\rfloor$ 的整数 $k$，都有 $D_k(T)\\le D_k(P_n)$。其中 $D_k(P_n)$ 由路径图的顶点传输值按同样方式定义。",
+      "title": "Tamura–Palacios–Petojević 猜想 7.2：树的顶点传输值两端部分和差"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-121922-EE41-TamuraPalaciosPetojevicTransmissionTails",
+  "review_scope": {
+    "boundary_cases": "The interval is empty below order two and includes its upper endpoint. At orders two and three only index one is allowed. Ties are counted by vertex.",
+    "correspondence": {
+      "conclusion": "The sum of the largest transmissions minus the sum of the smallest transmissions for the tree is at most the corresponding difference for the path of the same order.",
+      "correspondence": "Vertex selections retain multiplicities. The largest and smallest choices attain the maximum difference. Identical choices realize zero, and the rational embedding preserves the comparison.",
+      "definitions": "Section One defines transmission as a sum of graph distances. Section Six orders one transmission per vertex and takes the difference of the two tails of the same length.",
+      "hypotheses": "The graph is a finite simple undirected tree. The index is at least one and at most the floor of half the order, which entails the minimum order of two.",
+      "reviewer": "site-review-axuWbMOJlu-yzPpVwij__UdBcJodObjlTgND3zW6ugs",
+      "scope": "The target covers the full numbered conjecture. The paper establishes the first two admissible cases and verifies a finite range of orders. The equality characterization at the second index and the separate extremal results for the two graph indices have their own statements.",
+      "source_statement": "Conjecture Seven point Two on page twenty-four of The Hitting Time Asymmetry Index of Graphs asks for the path upper bound for each tree and every admissible index."
+    },
+    "dependencies": "The target uses Mathlib for graphs, finite sets, sums and ordered numbers. The paper provides the statement and definitions. The Trureturing declarations establish the comparison and identify the maximum with the sorted-tail difference.",
+    "domains": "The vertex type is finite, the graph is simple and satisfies the tree predicate, and the index lies in the stated inclusive natural-number range.",
+    "nonvacuity": "The two-vertex path with index one witnesses satisfiable premises. Identical choices show that zero already belongs to the candidate differences for every admitted index.",
+    "preparer": "site-publication-d996365d77d4997a91e981bd403dfbd5e079227b",
+    "reviewer": "site-review-axuWbMOJlu-yzPpVwij__UdBcJodObjlTgND3zW6ugs",
+    "source_sha256": "8aff73debde4de54b1aaf2684c0911555e20ebf3e2b9630b122f8bb4224e37e1",
+    "target_digest": "071dfe5b240c8cfda4b8305e1bd20e93fe494bd7f84169db07a1f2ccc0bd68fb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shunya Tamura",
+      "José Luis Palacios",
+      "Aleksandar Petojević"
+    ],
+    "locator": "arXiv:2612.03860v1. §7, Conjecture 7.2, p. 24. Vertex transmission is defined in §1, p. 2, and the two tail sums are defined in §6, p. 16. 第 24 页第 7 节猜想 7.2。顶点传输值定义见第 2 页第 1 节，两端部分和定义见第 16 页第 6 节。",
+    "path": "README.md",
+    "prior_credit": "Tamura, Palacios and Petojević proposed the full comparison. Their Lemma 7.1 and the following paragraph establish k = 1 and k = 2 in every admissible order. Table 1 records the exhaustive check for orders 2 through 15. TrureTuring credits tamura_path_maximum with the full comparison and transmissionSpread_eq_sortedTails with identifying the maximal difference over vertex selections with the paper’s sorted tails.",
+    "revision": "d996365d77d4997a91e981bd403dfbd5e079227b",
+    "sha256": "8aff73debde4de54b1aaf2684c0911555e20ebf3e2b9630b122f8bb4224e37e1"
+  },
+  "source_digest": "8aff73debde4de54b1aaf2684c0911555e20ebf3e2b9630b122f8bb4224e37e1",
+  "sources": {
+    "README.md": {
+      "sha256": "8aff73debde4de54b1aaf2684c0911555e20ebf3e2b9630b122f8bb4224e37e1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Finset\n\nuniverse u\n\n/- The finite-selection formulation follows TrureTuring (Apache-2.0),\n   D5/S3/Combinatorics/Graph/Distances/PathTransmission.lean. -/\n\n/-- The sum of the graph distances from a vertex to all vertices. -/\nnoncomputable def TamuraPalaciosPetojevic72.transmission {V : Type u} [Fintype V]\n    (G : SimpleGraph V) (v : V) : ℤ :=\n  ∑ w : V, (G.dist v w : ℤ)\n\nprivate def TamuraPalaciosPetojevic72.selectionDifference {V : Type u}\n    (f : V → ℚ) (high low : Finset V) : ℚ :=\n  (∑ v ∈ high, f v) - ∑ v ∈ low, f v\n\nprivate noncomputable def TamuraPalaciosPetojevic72.selectionDifferences\n    {V : Type u} [Fintype V] (f : V → ℚ) (k : ℕ) : Finset ℚ :=\n  open Classical in\n  let choices := (univ : Finset V).powersetCard k\n  insert 0 ((choices ×ˢ choices).image (fun p =>\n    TamuraPalaciosPetojevic72.selectionDifference f p.1 p.2))\n\n/-- For admissible `k`, the maximum is the sum of the largest `k` transmissions\nminus the sum of the smallest `k`. The selections are of vertices, so equal\ntransmissions at distinct vertices contribute separately. -/\nnoncomputable def TamuraPalaciosPetojevic72.tailDifference {V : Type u} [Fintype V]\n    (G : SimpleGraph V) (k : ℕ) : ℚ :=\n  (TamuraPalaciosPetojevic72.selectionDifferences\n    (fun v => (TamuraPalaciosPetojevic72.transmission G v : ℚ)) k).max' (by\n      classical\n      simp [TamuraPalaciosPetojevic72.selectionDifferences])\n\n/-- Tamura–Palacios–Petojević, arXiv:2612.03860v1, Conjecture 7.2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type u) [Fintype V] (T : SimpleGraph V) (k : ℕ),\n    T.IsTree → 1 ≤ k → k ≤ Fintype.card V / 2 →\n      TamuraPalaciosPetojevic72.tailDifference T k ≤\n        TamuraPalaciosPetojevic72.tailDifference (SimpleGraph.pathGraph (Fintype.card V)) k\n",
+    "state": "preparing",
+    "target_digest": "071dfe5b240c8cfda4b8305e1bd20e93fe494bd7f84169db07a1f2ccc0bd68fb"
+  },
+  "target_id": "proposition"
+}

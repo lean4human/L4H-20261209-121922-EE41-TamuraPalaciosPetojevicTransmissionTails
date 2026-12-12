@@ -24,6 +24,30 @@
           "value": "这些不等式给出各个排序两端部分和之差的最优上界。定理 6.2 将击中时间不对称指数表示为这些差值的正系数线性组合，结合 k = 2 的等号情形，可推出路径图是该指数的唯一最大化者。"
         }
       },
+      "review": {
+        "boundary_cases": "The interval is empty below order two and includes its upper endpoint. At orders two and three only index one is allowed. Ties are counted by vertex.",
+        "correspondence": {
+          "conclusion": "The sum of the largest transmissions minus the sum of the smallest transmissions for the tree is at most the corresponding difference for the path of the same order.",
+          "correspondence": "Vertex selections retain multiplicities. The largest and smallest choices attain the maximum difference. Identical choices realize zero, and the rational embedding preserves the comparison.",
+          "definitions": "Section One defines transmission as a sum of graph distances. Section Six orders one transmission per vertex and takes the difference of the two tails of the same length.",
+          "hypotheses": "The graph is a finite simple undirected tree. The index is at least one and at most the floor of half the order, which entails the minimum order of two.",
+          "reviewer": "site-review-axuWbMOJlu-yzPpVwij__UdBcJodObjlTgND3zW6ugs",
+          "scope": "The target covers the full numbered conjecture. The paper establishes the first two admissible cases and verifies a finite range of orders. The equality characterization at the second index and the separate extremal results for the two graph indices have their own statements.",
+          "source_statement": "Conjecture Seven point Two on page twenty-four of The Hitting Time Asymmetry Index of Graphs asks for the path upper bound for each tree and every admissible index."
+        },
+        "dependencies": "The target uses Mathlib for graphs, finite sets, sums and ordered numbers. The paper provides the statement and definitions. The Trureturing declarations establish the comparison and identify the maximum with the sorted-tail difference.",
+        "domains": "The vertex type is finite, the graph is simple and satisfies the tree predicate, and the index lies in the stated inclusive natural-number range.",
+        "evidence": {
+          "audit_sha256": "2ab017d7cfc11f91c0280a1a8c7b4406ef8b7cf81a8bde18190db86fbeac0277",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6d4ca7d45dceefbb3829d9c4a2f53a24b3c2d0a01e633efaf062561771f27dcc"
+        },
+        "nonvacuity": "The two-vertex path with index one witnesses satisfiable premises. Identical choices show that zero already belongs to the candidate differences for every admitted index.",
+        "preparer": "site-publication-d996365d77d4997a91e981bd403dfbd5e079227b",
+        "reviewer": "site-review-axuWbMOJlu-yzPpVwij__UdBcJodObjlTgND3zW6ugs",
+        "source_sha256": "8aff73debde4de54b1aaf2684c0911555e20ebf3e2b9630b122f8bb4224e37e1",
+        "target_digest": "071dfe5b240c8cfda4b8305e1bd20e93fe494bd7f84169db07a1f2ccc0bd68fb"
+      },
       "source": {
         "authors": [
           "Shunya Tamura",
@@ -36,7 +60,7 @@
         "revision": "d996365d77d4997a91e981bd403dfbd5e079227b",
         "sha256": "8aff73debde4de54b1aaf2684c0911555e20ebf3e2b9630b122f8bb4224e37e1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "071dfe5b240c8cfda4b8305e1bd20e93fe494bd7f84169db07a1f2ccc0bd68fb"
     }
   }
